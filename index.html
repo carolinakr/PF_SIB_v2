@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amenazas y Riesgos en Seguridad Informática</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050a0f;
+    --bg2: #0a1018;
+    --bg3: #0f1a24;
+    --accent: #00e5ff;
+    --accent2: #ff3c5f;
+    --accent3: #7c3aed;
+    --green: #00ff88;
+    --text: #c8d6e5;
+    --text-dim: #4a6380;
+    --border: rgba(0,229,255,0.15);
+    --glow: rgba(0,229,255,0.08);
+    --font-mono: 'Share Tech Mono', monospace;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── GRID NOISE BACKGROUND ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── SCANLINES ─── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(5,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 60px;
+  }
+
+  .nav-brand {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .nav-brand span { color: var(--accent2); }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 8rem 4rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-orb {
+    position: absolute;
+    right: -200px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,0.18) 0%, rgba(0,229,255,0.06) 40%, transparent 70%);
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.8; }
+    50% { transform: translateY(-50%) scale(1.05); opacity: 1; }
+  }
+
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    max-width: 750px;
+  }
+
+  .hero h1 .line1 { color: #fff; }
+  .hero h1 .line2 {
+    color: var(--accent);
+    text-shadow: 0 0 40px rgba(0,229,255,0.4);
+  }
+  .hero h1 .line3 { color: var(--text-dim); }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--text-dim);
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-num {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    color: #fff;
+    font-weight: 400;
+  }
+
+  .stat-num span { color: var(--accent); }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* ─── SCROLL INDICATOR ─── */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  .scroll-indicator::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--text-dim), transparent);
+  }
+
+  /* ─── SECTION BASE ─── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 4rem;
+  }
+
+  .section-header {
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 0 4rem;
+  }
+
+  /* ─── AMENAZAS GRID ─── */
+  #amenazas { background: var(--bg2); }
+
+  .threats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .threat-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+    cursor: default;
+  }
+
+  .threat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-accent, var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .threat-card:hover { transform: translateY(-4px); border-color: var(--card-accent, var(--accent)); }
+  .threat-card:hover::before { transform: scaleX(1); }
+
+  .threat-card.critical { --card-accent: var(--accent2); }
+  .threat-card.high { --card-accent: #ff9900; }
+  .threat-card.medium { --card-accent: var(--accent); }
+  .threat-card.low { --card-accent: var(--green); }
+
+  .threat-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .threat-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .badge-critical { background: rgba(255,60,95,0.15); color: var(--accent2); border: 1px solid rgba(255,60,95,0.3); }
+  .badge-high { background: rgba(255,153,0,0.15); color: #ff9900; border: 1px solid rgba(255,153,0,0.3); }
+  .badge-medium { background: rgba(0,229,255,0.1); color: var(--accent); border: 1px solid var(--border); }
+  .badge-low { background: rgba(0,255,136,0.1); color: var(--green); border: 1px solid rgba(0,255,136,0.3); }
+
+  .threat-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.6rem;
+  }
+
+  .threat-card p {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.65;
+  }
+
+  .threat-examples {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .threat-examples span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .threat-examples span::before {
+    content: '›';
+    color: var(--card-accent, var(--accent));
+    font-size: 14px;
+  }
+
+  /* ─── RIESGOS / OCTAVE ─── */
+  #riesgos { background: var(--bg); }
+
+  .risk-matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  .risk-table-wrap {
+    grid-column: 1 / -1;
+    overflow-x: auto;
+  }
+
+  .risk-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .risk-table th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 1rem 1.25rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .risk-table td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(0,229,255,0.05);
+    vertical-align: top;
+    color: var(--text);
+  }
+
+  .risk-table tr:hover td { background: var(--glow); }
+
+  .risk-table .level {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .level-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .level-critical .level-dot { background: var(--accent2); }
+  .level-critical { color: var(--accent2); }
+  .level-high .level-dot { background: #ff9900; }
+  .level-high { color: #ff9900; }
+  .level-medium .level-dot { background: var(--accent); }
+  .level-medium { color: var(--accent); }
+  .level-low .level-dot { background: var(--green); }
+  .level-low { color: var(--green); }
+
+  /* ─── OCTAVE PHASES ─── */
+  .octave-phases {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+
+  .phase-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+  }
+
+  .phase-number {
+    font-family: var(--font-mono);
+    font-size: 4rem;
+    font-weight: 400;
+    color: rgba(0,229,255,0.08);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    user-select: none;
+  }
+
+  .phase-card h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.02em;
+  }
+
+  .phase-card p {
+    font-size: 0.875rem;
+    color: var(--text-dim);
+    line-height: 1.65;
+  }
+
+  .phase-steps {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .phase-steps li {
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .phase-steps li::before {
+    content: attr(data-n);
+    color: var(--accent);
+    font-size: 10px;
+    min-width: 16px;
+  }
+
+  /* ─── CONTROLES ─── */
+  #controles { background: var(--bg2); }
+
+  .controls-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .control-category h3 {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .control-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .control-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .control-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .ci-prev { background: rgba(0,229,255,0.1); }
+  .ci-det { background: rgba(124,58,237,0.15); }
+  .ci-corr { background: rgba(0,255,136,0.1); }
+
+  .control-text strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 0.2rem;
+  }
+
+  .control-text span {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+  }
+
+  /* ─── TERMINAL BLOCK ─── */
+  .terminal {
+    background: #020609;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    font-family: var(--font-mono);
+  }
+
+  .terminal-bar {
+    background: var(--bg3);
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .t-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .t-red { background: #ff5f57; }
+  .t-yellow { background: #ffbd2e; }
+  .t-green { background: #28c840; }
+
+  .terminal-title {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-left: auto;
+    letter-spacing: 0.08em;
+  }
+
+  .terminal-body {
+    padding: 1.5rem;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .t-prompt { color: var(--green); }
+  .t-cmd { color: #fff; }
+  .t-comment { color: var(--text-dim); }
+  .t-out { color: var(--text-dim); }
+  .t-warn { color: #ff9900; }
+  .t-err { color: var(--accent2); }
+  .t-ok { color: var(--green); }
+  .t-accent { color: var(--accent); }
+
+  /* ─── CIA TRIAD VISUAL ─── */
+  .cia-triad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .cia-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cia-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 40%;
+    background: radial-gradient(ellipse at 50% 100%, var(--cia-glow, rgba(0,229,255,0.06)), transparent);
+    pointer-events: none;
+  }
+
+  .cia-c { --cia-glow: rgba(0,229,255,0.08); }
+  .cia-i { --cia-glow: rgba(124,58,237,0.1); }
+  .cia-a { --cia-glow: rgba(0,255,136,0.08); }
+
+  .cia-letter {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .cia-c .cia-letter { color: var(--accent); }
+  .cia-i .cia-letter { color: #a78bfa; }
+  .cia-a .cia-letter { color: var(--green); }
+
+  .cia-card h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.75rem;
+  }
+
+  .cia-card p {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.65;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg);
+  }
+
+  .footer-brand {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-brand span { color: var(--accent); }
+
+  .footer-info {
+    text-align: right;
+    font-size: 12px;
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    line-height: 1.8;
+  }
+
+  /* ─── LOGO PLACEHOLDER ─── */
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .logo-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    object-fit: contain;
+    border: 1px solid var(--border);
+  }
+
+  .logo-placeholder {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: var(--bg3);
+    border: 1px dashed var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .hero-stats { gap: 1.5rem; }
+    .risk-matrix, .octave-phases, .controls-split, .cia-triad { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .footer-info { text-align: center; }
+    .divider { margin: 0 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-area">
+    <img src="images/logo.png" class="logo-img" alt="Logo">
+    <span class="nav-brand">SEC<span>/</span>INFO</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#amenazas">Amenazas</a></li>
+    <li><a href="#riesgos">Riesgos</a></li>
+    <li><a href="#controles">Controles</a></li>
+    <li><a href="#cia">Tríada CIA</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-tag">Fundamentos de Seguridad Informática</div>
+  <h1>
+    <span class="line1">Amenazas</span><br>
+    <span class="line2">&amp; Riesgos</span><br>
+    <span class="line3">en Seguridad</span>
+  </h1>
+  <p class="hero-desc">
+    Un panorama completo de las principales amenazas digitales, vectores de ataque y metodologías de gestión de riesgos aplicadas a sistemas de información modernos.
+  </p>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">6<span>+</span></span>
+      <span class="stat-label">Categorías de amenaza</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">3</span>
+      <span class="stat-label">Fases OCTAVE</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">CIA</span>
+      <span class="stat-label">Pilares de seguridad</span>
+    </div>
+  </div>
+  <div class="scroll-indicator">SCROLL</div>
+</div>
+
+<hr class="divider">
+
+<!-- AMENAZAS -->
+<section id="amenazas">
+  <div class="section-header fade-in">
+    <div class="section-tag">// 01 — CLASIFICACIÓN</div>
+    <h2 class="section-title">Tipos de Amenazas</h2>
+  </div>
+
+  <div class="threats-grid">
+
+    <div class="threat-card critical fade-in">
+      <span class="threat-icon">🦠</span>
+      <span class="threat-badge badge-critical">Crítico</span>
+      <h3>Malware</h3>
+      <p>Software malicioso diseñado para dañar, interrumpir o tomar control no autorizado de sistemas. Es la amenaza más prevalente en el ecosistema digital.</p>
+      <div class="threat-examples">
+        <span>Ransomware (cifrado de datos)</span>
+        <span>Trojanos y backdoors</span>
+        <span>Rootkits y spyware</span>
+        <span>Botnets y keyloggers</span>
+      </div>
+    </div>
+
+    <div class="threat-card critical fade-in">
+      <span class="threat-icon">🎣</span>
+      <span class="threat-badge badge-critical">Crítico</span>
+      <h3>Ingeniería Social</h3>
+      <p>Manipulación psicológica de individuos para obtener información confidencial o inducir acciones que comprometan la seguridad de un sistema.</p>
+      <div class="threat-examples">
+        <span>Phishing y spear-phishing</span>
+        <span>Vishing y smishing</span>
+        <span>Pretexting y baiting</span>
+        <span>Quid pro quo</span>
+      </div>
+    </div>
+
+    <div class="threat-card high fade-in">
+      <span class="threat-icon">💉</span>
+      <span class="threat-badge badge-high">Alto</span>
+      <h3>Inyección de Código</h3>
+      <p>Inserción de código malicioso en aplicaciones vulnerables para manipular su comportamiento. SQL Injection lidera el OWASP Top 10 desde hace más de una década.</p>
+      <div class="threat-examples">
+        <span>SQL Injection</span>
+        <span>Cross-Site Scripting (XSS)</span>
+        <span>Command Injection</span>
+        <span>LDAP / XML Injection</span>
+      </div>
+    </div>
+
+    <div class="threat-card high fade-in">
+      <span class="threat-icon">🌊</span>
+      <span class="threat-badge badge-high">Alto</span>
+      <h3>Denegación de Servicio</h3>
+      <p>Ataques que agotan los recursos de un sistema para dejarlo inaccesible a usuarios legítimos. Los ataques DDoS distribuidos pueden saturar incluso grandes infraestructuras.</p>
+      <div class="threat-examples">
+        <span>DDoS volumétrico</span>
+        <span>SYN Flood / UDP Flood</span>
+        <span>HTTP Flood</span>
+        <span>Amplificación DNS/NTP</span>
+      </div>
+    </div>
+
+    <div class="threat-card medium fade-in">
+      <span class="threat-icon">🕵️</span>
+      <span class="threat-badge badge-medium">Medio</span>
+      <h3>Ataques de Red</h3>
+      <p>Técnicas de intercepción, modificación o análisis del tráfico de red para capturar credenciales o manipular comunicaciones entre sistemas.</p>
+      <div class="threat-examples">
+        <span>Man-in-the-Middle (MitM)</span>
+        <span>ARP Spoofing</span>
+        <span>DNS Poisoning</span>
+        <span>Sniffing de paquetes</span>
+      </div>
+    </div>
+
+    <div class="threat-card low fade-in">
+      <span class="threat-icon">🔓</span>
+      <span class="threat-badge badge-low">Bajo-Medio</span>
+      <h3>Amenazas Internas</h3>
+      <p>Riesgos originados por empleados, contratistas o socios con acceso legítimo que actúan de forma maliciosa o negligente sobre los activos de la organización.</p>
+      <div class="threat-examples">
+        <span>Exfiltración de datos</span>
+        <span>Abuso de privilegios</span>
+        <span>Negligencia en contraseñas</span>
+        <span>Shadow IT</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- RIESGOS -->
+<section id="riesgos">
+  <div class="section-header fade-in">
+    <div class="section-tag">// 02 — METODOLOGÍA OCTAVE</div>
+    <h2 class="section-title">Análisis de Riesgos</h2>
+  </div>
+
+  <!-- Tabla de riesgos -->
+  <div class="risk-table-wrap fade-in">
+    <table class="risk-table">
+      <thead>
+        <tr>
+          <th>Amenaza</th>
+          <th>Activo Afectado</th>
+          <th>Probabilidad</th>
+          <th>Impacto</th>
+          <th>Nivel de Riesgo</th>
+          <th>Control Propuesto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ransomware</td>
+          <td>Servidores / BD</td>
+          <td>Alta</td>
+          <td>Crítico</td>
+          <td><span class="level level-critical"><span class="level-dot"></span>CRÍTICO</span></td>
+          <td>Backups cifrados + EDR</td>
+        </tr>
+        <tr>
+          <td>SQL Injection</td>
+          <td>Aplicación web</td>
+          <td>Alta</td>
+          <td>Alto</td>
+          <td><span class="level level-critical"><span class="level-dot"></span>CRÍTICO</span></td>
+          <td>WAF + Prepared Statements</td>
+        </tr>
+        <tr>
+          <td>Phishing</td>
+          <td>Credenciales usuario</td>
+          <td>Muy Alta</td>
+          <td>Alto</td>
+          <td><span class="level level-high"><span class="level-dot"></span>ALTO</span></td>
+          <td>MFA + Concientización</td>
+        </tr>
+        <tr>
+          <td>DDoS</td>
+          <td>Servicio web</td>
+          <td>Media</td>
+          <td>Alto</td>
+          <td><span class="level level-high"><span class="level-dot"></span>ALTO</span></td>
+          <td>CDN + Rate Limiting</td>
+        </tr>
+        <tr>
+          <td>Sniffing de Red</td>
+          <td>Tráfico de datos</td>
+          <td>Media</td>
+          <td>Medio</td>
+          <td><span class="level level-medium"><span class="level-dot"></span>MEDIO</span></td>
+          <td>TLS/HTTPS + VPN</td>
+        </tr>
+        <tr>
+          <td>Acceso no autorizado</td>
+          <td>Sistema de archivos</td>
+          <td>Baja</td>
+          <td>Alto</td>
+          <td><span class="level level-medium"><span class="level-dot"></span>MEDIO</span></td>
+          <td>RBAC + Auditoría de logs</td>
+        </tr>
+        <tr>
+          <td>Versión Apache expuesta</td>
+          <td>Servidor HTTP</td>
+          <td>Alta</td>
+          <td>Bajo</td>
+          <td><span class="level level-low"><span class="level-dot"></span>BAJO</span></td>
+          <td>ServerTokens Prod</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- OCTAVE Phases -->
+  <div class="octave-phases">
+
+    <div class="phase-card fade-in">
+      <div class="phase-number">01</div>
+      <h3>Perfiles de Amenaza</h3>
+      <p>Identificar activos críticos de la organización y construir perfiles de amenaza basados en su importancia operativa.</p>
+      <ul class="phase-steps">
+        <li data-n="1.1">Identificar activos críticos</li>
+        <li data-n="1.2">Definir requerimientos de seguridad</li>
+        <li data-n="1.3">Identificar amenazas a cada activo</li>
+        <li data-n="1.4">Construir perfiles de amenaza</li>
+      </ul>
+    </div>
+
+    <div class="phase-card fade-in">
+      <div class="phase-number">02</div>
+      <h3>Vulnerabilidades de Infraestructura</h3>
+      <p>Examinar la infraestructura tecnológica para identificar debilidades que puedan ser explotadas por las amenazas detectadas.</p>
+      <ul class="phase-steps">
+        <li data-n="2.1">Evaluar componentes clave</li>
+        <li data-n="2.2">Identificar vulnerabilidades técnicas</li>
+        <li data-n="2.3">Analizar brechas de seguridad</li>
+      </ul>
+    </div>
+
+    <div class="phase-card fade-in">
+      <div class="phase-number">03</div>
+      <h3>Estrategia de Seguridad</h3>
+      <p>Desarrollar un plan de mitigación de riesgos con controles técnicos y operativos priorizados según el impacto potencial.</p>
+      <ul class="phase-steps">
+        <li data-n="3.1">Identificar riesgos por activo</li>
+        <li data-n="3.2">Crear estrategia de protección</li>
+        <li data-n="3.3">Definir planes de mitigación</li>
+        <li data-n="3.4">Implementar y monitorear</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTROLES -->
+<section id="controles">
+  <div class="section-header fade-in">
+    <div class="section-tag">// 03 — MITIGACIÓN</div>
+    <h2 class="section-title">Controles de Seguridad</h2>
+  </div>
+
+  <div class="controls-split">
+    <div>
+      <div class="control-category fade-in">
+        <h3>// Controles Preventivos</h3>
+        <div class="control-list">
+          <div class="control-item">
+            <div class="control-icon ci-prev">🛡️</div>
+            <div class="control-text">
+              <strong>Cifrado de comunicaciones (HTTPS/TLS)</strong>
+              <span>Protege datos en tránsito mediante certificados SSL/TLS. Evita intercepción de credenciales y datos sensibles en la red.</span>
+            </div>
+          </div>
+          <div class="control-item">
+            <div class="control-icon ci-prev">🔑</div>
+            <div class="control-text">
+              <strong>Autenticación Multifactor (MFA)</strong>
+              <span>Requiere múltiples factores de verificación, reduciendo drásticamente el impacto de credenciales comprometidas.</span>
+            </div>
+          </div>
+          <div class="control-item">
+            <div class="control-icon ci-prev">🔥</div>
+            <div class="control-text">
+              <strong>Firewall y segmentación de red</strong>
+              <span>Controla el tráfico entrante y saliente, limitando la superficie de ataque y el movimiento lateral de atacantes.</span>
+            </div>
+          </div>
+          <div class="control-item">
+            <div class="control-icon ci-prev">📋</div>
+            <div class="control-text">
+              <strong>Principio de mínimo privilegio</strong>
+              <span>Los usuarios y procesos operan con los permisos mínimos necesarios, reduciendo el impacto de compromisos.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="control-category fade-in">
+        <h3>// Controles Detectivos y Correctivos</h3>
+        <div class="control-list">
+          <div class="control-item">
+            <div class="control-icon ci-det">📊</div>
+            <div class="control-text">
+              <strong>SIEM y Monitoreo de Logs</strong>
+              <span>Correlación de eventos en tiempo real para detectar patrones de ataque, accesos anómalos y comportamientos sospechosos.</span>
+            </div>
+          </div>
+          <div class="control-item">
+            <div class="control-icon ci-det">🔍</div>
+            <div class="control-text">
+              <strong>IDS/IPS</strong>
+              <span>Sistemas de detección y prevención de intrusiones que identifican actividad maliciosa en la red y pueden bloquearla automáticamente.</span>
+            </div>
+          </div>
+          <div class="control-item">
+            <div class="control-icon ci-corr">💾</div>
+            <div class="control-text">
+              <strong>Backup y recuperación</strong>
+              <span>Copias de seguridad cifradas y offsite con pruebas periódicas de restauración, clave contra ransomware.</span>
+            </div>
+          </div>
+          <div class="control-item">
+            <div class="control-icon ci-corr">🔄</div>
+            <div class="control-text">
+              <strong>Gestión de parches</strong>
+              <span>Actualización sistemática de sistemas y aplicaciones para eliminar vulnerabilidades conocidas antes de ser explotadas.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terminal demo -->
+  <div class="terminal fade-in" style="margin-top: 3rem;">
+    <div class="terminal-bar">
+      <div class="t-dot t-red"></div>
+      <div class="t-dot t-yellow"></div>
+      <div class="t-dot t-green"></div>
+      <span class="terminal-title">apache-hardening.sh</span>
+    </div>
+    <div class="terminal-body">
+      <div><span class="t-comment"># ── Ocultar versión de Apache ──────────────────────</span></div>
+      <div><span class="t-prompt">root@kali:~# </span><span class="t-cmd">nano /etc/apache2/conf-available/security.conf</span></div>
+      <div><span class="t-out">&nbsp;&nbsp;ServerTokens Prod</span></div>
+      <div><span class="t-out">&nbsp;&nbsp;ServerSignature Off</span></div>
+      <br>
+      <div><span class="t-comment"># ── Deshabilitar Directory Listing ─────────────────</span></div>
+      <div><span class="t-prompt">root@kali:~# </span><span class="t-cmd">nano /etc/apache2/apache2.conf</span></div>
+      <div><span class="t-out">&nbsp;&nbsp;Options -Indexes</span></div>
+      <br>
+      <div><span class="t-comment"># ── Habilitar HTTPS con certificado autofirmado ────</span></div>
+      <div><span class="t-prompt">root@kali:~# </span><span class="t-cmd">a2enmod ssl &amp;&amp; a2ensite default-ssl</span></div>
+      <div><span class="t-ok">[OK] Module ssl enabled.</span></div>
+      <br>
+      <div><span class="t-comment"># ── Verificar configuración ────────────────────────</span></div>
+      <div><span class="t-prompt">root@kali:~# </span><span class="t-cmd">curl -I http://localhost</span></div>
+      <div><span class="t-warn">Server: Apache/2.4.57 (Debian)  ← ANTES de hardening</span></div>
+      <div><span class="t-prompt">root@kali:~# </span><span class="t-cmd">curl -I http://localhost</span></div>
+      <div><span class="t-ok">Server: Apache  ← DESPUÉS de hardening ✓</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CIA TRIAD -->
+<section id="cia">
+  <div class="section-header fade-in">
+    <div class="section-tag">// 04 — FUNDAMENTOS</div>
+    <h2 class="section-title">La Tríada CIA</h2>
+  </div>
+
+  <p class="fade-in" style="color: var(--text-dim); max-width: 600px; margin-bottom: 0.5rem;">
+    Los tres pilares fundamentales de la seguridad informática sobre los cuales se construye cualquier política, control o análisis de riesgo.
+  </p>
+
+  <div class="cia-triad">
+    <div class="cia-card cia-c fade-in">
+      <div class="cia-letter">C</div>
+      <h3>Confidencialidad</h3>
+      <p>Garantizar que la información solo sea accesible por personas o sistemas autorizados. Se logra mediante cifrado, control de acceso y clasificación de datos.</p>
+    </div>
+    <div class="cia-card cia-i fade-in">
+      <div class="cia-letter">I</div>
+      <h3>Integridad</h3>
+      <p>Asegurar que los datos no sean alterados sin autorización durante su almacenamiento o transmisión. Hashes criptográficos y firmas digitales son controles clave.</p>
+    </div>
+    <div class="cia-card cia-a fade-in">
+      <div class="cia-letter">A</div>
+      <h3>Disponibilidad</h3>
+      <p>Garantizar que los sistemas y datos estén accesibles cuando se necesiten. Respaldos, redundancia y planes de continuidad son esenciales para este pilar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    SEC<span>/</span>INFO &nbsp;—&nbsp; Fundamentos de Seguridad Informática
+  </div>
+  <div class="footer-info">
+    UNAM · Facultad de Ingeniería<br>
+    Ing. Antonio Montalvo
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
